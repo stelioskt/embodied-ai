@@ -8,7 +8,6 @@ cd "$(dirname "$0")/../.."
 EPISODES="${1:-50}"
 EPISODE_STEPS="${2:-300}"
 BATCH_SIZE=10
-SOURCE="lerobot/diffusion_pusht"
 MIGRATED="outputs/models/diffusion_pusht_migrated"
 
 for value in "$EPISODES" "$EPISODE_STEPS"; do
@@ -21,16 +20,12 @@ done
 export SDL_VIDEODRIVER=dummy
 export MUJOCO_GL=egl
 
-# Older published checkpoints store normalization buffers in model weights.
-# LeRobot 0.6.x expects separate pre-/post-processing pipelines.
 if [[ ! -f "$MIGRATED/model.safetensors" ||
       ! -f "$MIGRATED/config.json" ||
       ! -f "$MIGRATED/policy_preprocessor.json" ||
       ! -f "$MIGRATED/policy_postprocessor.json" ]]; then
-  echo "Migrating pretrained checkpoint locally (original Hugging Face repo is unchanged)..."
-  .venv/bin/python -m lerobot.processor.migrate_policy_normalization \
-    --pretrained-path "$SOURCE" \
-    --output-dir "$MIGRATED"
+  echo "Converted pretrained checkpoint is missing or incomplete: $MIGRATED" >&2
+  exit 2
 fi
 
 OUT="outputs/eval/pretrained_pusht_${EPISODE_STEPS}steps_${EPISODES}ep_$(date +%Y%m%d_%H%M%S)"

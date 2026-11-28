@@ -13,14 +13,14 @@
 
 ## Principles
 
-- The server is disposable: everything on it is rebuilt from Git and the Hub.
-- Checkpoints are pushed to the Hub during training so a crash loses nothing.
-- Both machines run the same LeRobot commit (the submodule pin) and Python 3.12.
+- Code and setup live in Git. Current simulation checkpoints and videos are local to the server.
+- The training script currently disables Hub uploads. Back up a run before deleting it or rebuilding the server.
+- Use Python 3.12 and the same LeRobot commit on both machines. Record any submodule update in the main repository.
 - The same pipeline is used in simulation and on the real robot.
 
 ## Phases
 
-0. Pipeline in simulation: train ACT on a public sim dataset on the server, evaluate headless,
+0. Pipeline in simulation: compare BC, ACT and Diffusion Policy on PushT, evaluate headless,
    time policy inference on the laptop CPU.
 1. Real robot: calibrate, teleoperate, record ~50 episodes of one task, push to the Hub.
 2. Train ACT on the server from that dataset, run it on the robot.
@@ -30,7 +30,7 @@
 
 - Laptop: `torchcodec` fails to load on Windows (checked with LeRobot v0.6.1, torch 2.11 CPU).
   LeRobot detects this and uses `pyav` instead, so the laptop installs the `av-dep` extra.
-- The server extras in `scripts/server/setup.sh` are untested until it is run on the server.
+- Training and headless PushT evaluation have run successfully on the server.
 
 ## Open items
 

@@ -1,8 +1,8 @@
 """Time policy inference on the laptop CPU.
 
 Builds an untrained policy with the PushT feature shapes and measures select_action latency.
-Latency does not depend on the weights, so this answers whether the laptop can drive a robot
-at the control rate (SO-101 data is usually recorded at 30 fps).
+This gives a rough compute estimate for these input shapes. Real camera inputs,
+preprocessing and robot communication still need to be timed on the actual setup.
 
 Usage: .venv\\Scripts\\python.exe scripts/laptop/time_inference.py [act|diffusion] [n_runs]
 """

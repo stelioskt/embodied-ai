@@ -1,0 +1,4 @@
+model,episode_steps,episodes,successes,success_rate,avg_max_reward,source
+diffusion_20k,300,50,7,0.140,0.719,outputs/eval/pusht_20k_300steps_50ep/eval_info.json
+diffusion_20k,600,50,9,0.180,0.821,outputs/eval/pusht_20k_600steps_50ep/eval_info.json
+diffusion_pretrained,300,50,31,0.620,0.929,outputs/eval/pretrained_pusht_300steps_50ep_20261117_102238/eval_info.json
